@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: sqlserver
+    description: >
+      Operational tables owned by the order-management system in SQL Server.
+      Landed into Databricks via Lakehouse Federation (or a nightly ADF/Fivetran
+      ingestion job, depending on what your infra team set up) — either way they
+      arrive here untouched, one-to-one with the SQL Server tables.
+    database: sqlserver_source   # foreign catalog / landing catalog in Unity Catalog
+    schema: dbo
+    loader: Lakehouse Federation
+    loaded_at_field: _loaded_at
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+
+    tables:
+      - name: Customers
+        description: One row per customer account.
+        columns:
+          - name: CustomerId
+            tests: [unique, not_null]
+
+      - name: Products
+        description: One row per sellable product/SKU your company owns.
+        columns:
+          - name: ProductId
+            tests: [unique, not_null]
+
+      - name: Orders
+        description: One row per order header (order-level status, date, customer).
+        columns:
+          - name: OrderId
+            tests: [unique, not_null]
+
+      - name: OrderLines
+        description: One row per line item on an order (product, qty, price).
+        columns:
+          - name: OrderLineId
+            tests: [unique, not_null]

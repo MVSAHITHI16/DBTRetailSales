@@ -1,0 +1,39 @@
+# Copy this to ~/.dbt/profiles.yml and fill in via env vars.
+# Never commit a real profiles.yml with live credentials.
+
+revenue_analytics:
+  target: dev
+  outputs:
+
+    dev:
+      type: databricks
+      catalog: main
+      schema: dev_yourname          # each dev works in their own schema
+      host: "{{ env_var('DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      threads: 4
+
+    prod:
+      type: databricks
+      catalog: main
+      schema: revenue
+      host: "{{ env_var('DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DATABRICKS_PROD_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      threads: 8
+
+# --- Alternative: running dbt directly against SQL Server instead of Databricks ---
+# If you don't have a Databricks lakehouse yet and want to run dbt straight on
+# SQL Server, swap the adapter (pip install dbt-sqlserver) and use:
+#
+#   type: sqlserver
+#   driver: 'ODBC Driver 18 for SQL Server'
+#   server: "{{ env_var('SQLSERVER_HOST') }}"
+#   database: RevenueAnalytics
+#   schema: dbo
+#   authentication: sql
+#   user: "{{ env_var('SQLSERVER_USER') }}"
+#   password: "{{ env_var('SQLSERVER_PASSWORD') }}"
+#   port: 1433
+#   threads: 4

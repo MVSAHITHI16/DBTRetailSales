@@ -1,0 +1,15 @@
+# dbt
+target/
+dbt_packages/
+dbt_modules/
+logs/
+.user.yml
+
+# credentials - never commit these
+profiles.yml
+.env
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/

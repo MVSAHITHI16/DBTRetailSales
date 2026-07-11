@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: customers
+    description: >
+      The customer master used by every downstream dashboard. One row per customer.
+    columns:
+      - name: customer_id
+        description: Primary key.
+        tests: [unique, not_null]
+
+  - name: products
+    description: >
+      The product catalog. One row per product/SKU the business sells.
+    columns:
+      - name: product_id
+        description: Primary key.
+        tests: [unique, not_null]
+
+  - name: customer_product_revenue
+    description: >
+      Revenue by customer, by product, by month, for the trailing
+      {{ var('months_of_history') }} months. This is the grain the
+      dashboard's detail view is built on — every other revenue table
+      in this mart rolls up from here.
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships: {to: ref('customers'), field: customer_id}
+      - name: product_id
+        tests:
+          - not_null
+          - relationships: {to: ref('products'), field: product_id}
+      - name: monthly_revenue
+        tests:
+          - not_null
+      - name: revenue_month
+        tests:
+          - not_null
+
+  - name: customer_revenue_summary
+    description: >
+      One row per customer — total revenue across all products over the
+      trailing window, plus a revenue rank. Powers the "top customers" tile.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: product_revenue_summary
+    description: >
+      One row per product — total revenue and unique-customer reach over
+      the trailing window, plus a revenue rank. Powers the "product
+      performance" tile.
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
