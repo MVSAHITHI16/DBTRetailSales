@@ -1,5 +1,6 @@
--- One row per customer, straight off SQL Server, just cleaned up:
--- renamed to snake_case, typed, no business logic yet.
+-- One row per customer ACCOUNT (a company, not an individual person),
+-- straight off SQL Server, just cleaned up: renamed to snake_case,
+-- typed, no business logic yet.
 
 with source as (
     select * from {{ source('sqlserver', 'Customers') }}

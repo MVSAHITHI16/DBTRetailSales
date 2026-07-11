@@ -46,11 +46,18 @@ loud, not `dim_customer` / `fct_revenue`:
 
 | Table | Grain | What it answers |
 |---|---|---|
-| `customers` | 1 row per customer | Who is this customer? |
+| `customers` | 1 row per customer **account/company** (not an individual person) | Who is this customer? |
 | `products` | 1 row per product | What is this product? |
-| `customer_product_revenue` | 1 row per customer × product × month | How much did customer X spend on product Y in month Z? |
-| `customer_revenue_summary` | 1 row per customer | Who are my best customers, last 6 months? |
+| `customer_product_revenue` | 1 row per customer × product × month | How much did account X spend on product Y in month Z? |
+| `customer_revenue_summary` | 1 row per customer account | Which accounts are my best customers, last 6 months? |
 | `product_revenue_summary` | 1 row per product | Which products are carrying the business? |
+
+**Note on grain:** "customer" here means an account/company that can buy
+multiple products, not an individual contact person. If your SQL Server
+`Customers` table actually stores individual buyer contacts under an
+account (e.g. a `AccountId` + `ContactId` split), let me know — that
+changes the staging grain and needs an extra `accounts` table above
+`customers`.
 
 ## The 6-month window is one variable, not five hardcoded numbers
 

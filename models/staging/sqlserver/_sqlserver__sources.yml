@@ -17,7 +17,7 @@ sources:
 
     tables:
       - name: Customers
-        description: One row per customer account.
+        description: One row per customer account (a company/account, not an individual person).
         columns:
           - name: CustomerId
             tests: [unique, not_null]
